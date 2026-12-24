@@ -14,7 +14,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 // Di Vercel, IP pengunjung ada di X-Forwarded-For
 if (process.env.VERCEL) app.set('trust proxy', 1);
-app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, max: 300 }));
+app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, max: 1000 })); // halaman memperbarui data tiap 5 detik
 app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, max: 20, skipSuccessfulRequests: true,
   message: { error: 'Terlalu banyak percobaan. Coba lagi 15 menit.' } }));
 app.use('/api/auth', (req, res, next) => {

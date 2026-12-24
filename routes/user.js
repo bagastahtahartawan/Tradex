@@ -60,18 +60,23 @@ router.post('/withdraw', requireAuth, async (req, res) => {
   const amount = parseFloat(req.body?.amount);
   const bank = req.body?.bank;
   if (!amount || amount <= 0) return res.status(400).json({ error: 'amount tidak valid' });
-  if (!bank) return res.status(400).json({ error: 'rekening bank wajib' });
+  if (!['BCA', 'BRI', 'BNI', 'Mandiri', 'CIMB'].includes(bank)) return res.status(400).json({ error: 'rekening bank wajib' });
+  const number = String(req.body?.account_number || '');
+  const owner = String(req.body?.account_name || '').trim();
+  if (!/^\d{8,20}$/.test(number)) return res.status(400).json({ error: 'Nomor rekening harus 8 sampai 20 digit angka' });
+  if (!owner || owner.length > 60) return res.status(400).json({ error: 'Nama pemilik rekening wajib diisi' });
+  const destination = `${bank} ****${number.slice(-4)}`;
   const user = await db.prepare('SELECT balance FROM users WHERE id = ?').get(req.session.userId);
   if (user.balance < amount) return res.status(400).json({ error: 'Saldo tidak cukup' });
   const tx = db.transaction(async () => {
     const u = await db.prepare("UPDATE users SET balance = balance - ?, updated_at = datetime('now') WHERE id = ? AND balance >= ?").run(amount, req.session.userId, amount);
     if (!u.changes) throw Object.assign(new Error('Saldo tidak cukup'), { status: 400 });
     const info = await db.prepare(`INSERT INTO transactions (user_id, type, amount, status, reference, note)
-      VALUES (?, 'withdraw', ?, 'pending', ?, ?)`)
-      .run(req.session.userId, amount, 'WD-' + Date.now(), `${bank} withdraw ${amount}`);
+      VALUES (?, 'withdraw', ?, 'completed', ?, ?)`)
+      .run(req.session.userId, amount, 'WD-' + Date.now(), `Simulasi ke ${destination} a.n. ${owner}`);
     return info.lastInsertRowid;
   });
-  res.json({ ok: true, transaction_id: await tx() });
+  res.json({ ok: true, transaction_id: await tx(), destination });
 });
 
 router.get('/transactions', requireAuth, async (req, res) => {

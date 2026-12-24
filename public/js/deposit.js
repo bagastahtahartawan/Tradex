@@ -21,4 +21,5 @@ $('#depositForm')?.addEventListener('submit', async (e) => {
     e.target.reset(); $('#methodInput').value = 'qris'; $('#methodTitle').textContent = 'Deposit via QRIS'; init();
   } catch (err) { msg.textContent = err.message; msg.className = 'form-msg error'; }
 });
-init();
+const refresh = () => { if (!document.hidden) init().catch(() => {}); };
+init(); setInterval(refresh, 5000); document.addEventListener('visibilitychange', refresh);

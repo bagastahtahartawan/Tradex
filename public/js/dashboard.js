@@ -55,3 +55,6 @@ load().catch(err => {
   if (err.message === 'unauthorized') return;
   document.querySelector('main').insertAdjacentHTML('afterbegin', '<p class="form-msg error" role="alert">Data tidak bisa dimuat. Muat ulang halaman sebentar lagi.</p>');
 });
+
+const refresh = () => { if (!document.hidden) load().catch(() => {}); };
+setInterval(refresh, 5000); document.addEventListener('visibilitychange', refresh);

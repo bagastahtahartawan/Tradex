@@ -5,12 +5,15 @@
 <header class="app-nav"><div class="container nav-inner"><a href="/" class="logo"><span class="logo-mark">◆</span> TRADEX</a><nav class="app-nav-links"><a href="/dashboard.html">Trading Akun</a><a href="/deposit.html">Deposit</a><a href="/withdraw.html" class="active">Penarikan</a></nav><div class="app-user"><span class="avatar-dot"></span></div></div></header>
 <main class="app-shell narrow">
   <div class="withdraw-head"><h2>Penarikan</h2><a href="#" class="link-blue">Cara penarikan dana</a></div>
-  <div class="chips"><span>◉ Tidak ada komisi</span><span>◉ Mulai dari $1</span><span>◉ Waktu rata-rata: 15 menit—24 jam</span></div>
+  <div class="chips"><span>◉ Tidak ada komisi</span><span>◉ Mulai dari $1</span><span>◉ Simulasi: langsung diproses</span></div>
   <div class="warning-banner"><span>!</span> Mohon dibaca dengan teliti saat mengisi data penarikan dana <span>⌄</span></div>
   <form id="withdrawForm" class="detail-card">
     <label class="boxed-label">Akun untuk menarik dana <span class="req">*</span><strong id="withdrawBalance">$0,00</strong><input type="hidden" name="account" id="accountField"></label>
     <p class="hint">Saldo yang tersedia untuk penarikan.</p>
     <label class="boxed-label">Rekening bank <span class="req">*</span><select name="bank" required><option value="">Pilih rekening bank</option><option>BCA</option><option>BRI</option><option>BNI</option><option>Mandiri</option><option>CIMB</option></select></label>
+    <label class="boxed-label">Nomor rekening <span class="req">*</span><input name="account_number" inputmode="numeric" pattern="[0-9]{8,20}" maxlength="20" placeholder="Contoh: 1234567890" title="8 sampai 20 digit angka" autocomplete="off" required></label>
+    <label class="boxed-label">Nama pemilik rekening <span class="req">*</span><input name="account_name" maxlength="60" placeholder="Nama sesuai rekening" required></label>
+    <p class="hint">Mode demo: pakai nomor contoh. Hanya 4 digit terakhir yang disimpan.</p>
     <label class="boxed-label">Jumlah penarikan <span class="usd-suffix">USD</span><input type="number" name="amount" id="amountInput" min="1" step="0.01" placeholder="0.00" required></label>
     <div class="payout-box"><small>Anda akan mendapatkan</small><strong id="payoutIdr">Rp0,00</strong></div>
     <label class="checkbox-line"><input type="checkbox" id="agreeRate" required> Saya setuju dengan kurs konversi yang ditawarkan oleh Tradex.</label>

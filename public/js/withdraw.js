@@ -22,9 +22,10 @@ $('#withdrawForm')?.addEventListener('submit', async (e) => {
   e.preventDefault(); const msg = $('#msg'); msg.textContent = ''; msg.className = 'form-msg';
   try {
     const fd = new FormData(e.target);
-    const data = await api('/api/user/withdraw', { method: 'POST', body: { amount: parseFloat(fd.get('amount')), bank: fd.get('bank') } });
-    msg.textContent = `Permintaan penarikan #${data.transaction_id} dikirim. Menunggu proses.`; msg.className = 'form-msg ok';
+    const data = await api('/api/user/withdraw', { method: 'POST', body: { amount: parseFloat(fd.get('amount')), bank: fd.get('bank'), account_number: fd.get('account_number'), account_name: fd.get('account_name') } });
+    msg.textContent = `Penarikan simulasi #${data.transaction_id} berhasil ke ${data.destination}. Tidak ada uang yang dikirim.`; msg.className = 'form-msg ok';
     e.target.reset(); $('#payoutIdr').textContent = 'Rp0,00'; $('#submitWithdraw').disabled = true; init();
   } catch (err) { msg.textContent = err.message; msg.className = 'form-msg error'; }
 });
-init();
+const refresh = () => { if (!document.hidden) init().then(updatePayout).catch(() => {}); };
+init(); setInterval(refresh, 5000); document.addEventListener('visibilitychange', refresh);
