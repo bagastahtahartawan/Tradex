@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trading Akun — Tradex</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="app-body">
+<header class="app-nav"><div class="container nav-inner">
+  <a href="/" class="logo"><span class="logo-mark">◆</span> TRADEX</a>
+  <nav class="app-nav-links"><a href="/dashboard.html" class="active">Trading Akun</a><a href="/positions.html">Posisi</a><a href="/deposit.html">Deposit</a><a href="/withdraw.html">Penarikan</a><a href="/promo.html">Promosi</a><a href="/help.html">Bantuan</a></nav>
+  <div class="app-user"><a href="/profile.html" class="avatar-dot" title="Profil"></a><button id="logoutBtn" class="btn-ghost btn-sm">Keluar</button></div>
+</div></header>
+
+<main class="app-shell wide">
+  <section class="verify-banner">
+    <div><h3>Siap deposit dan mulai trading dengan dana real?</h3><p>Verifikasi profil Anda dengan identifikasi dan selfie. Informasi tambahan kadang diperlukan.</p><button class="btn btn-yellow">Verifikasikan profil</button></div>
+    <ol class="steps"><li class="done">Pendaftaran</li><li class="active">Verifikasi</li><li>Deposit</li></ol>
+  </section>
+
+  <div class="dash-grid">
+    <section class="balance-card">
+      <div class="balance-head"><strong id="balance">$0,00</strong><span class="eye">◉</span></div>
+      <div class="account-line"><span class="pill pill-green">REAL</span><span id="accountId">#00000000</span><span class="chev">⌄</span><button class="copy-btn" data-copy="accountId">⧉</button></div>
+      <div class="balance-actions">
+        <a href="/deposit.html" class="action-btn big">⊕ Deposit</a>
+        <a href="/withdraw.html" class="action-btn big">↑ Penarikan</a>
+        <button id="openPlatform" class="action-btn big">◉ Trading</button>
+      </div>
+    </section>
+
+    <section class="quick-stats">
+      <div class="stat-card"><span>Equity</span><strong id="statEquity">$0,00</strong></div>
+      <div class="stat-card"><span>Margin bebas</span><strong id="statFree">$0,00</strong></div>
+      <div class="stat-card"><span>Posisi buka</span><strong id="statOpen">0</strong></div>
+      <div class="stat-card"><span>P/L hari ini</span><strong id="statPL" class="pl-zero">$0,00</strong></div>
+    </section>
+  </div>
+
+  <section class="detail-card">
+    <div class="tabs"><button class="tab active" data-tab="mt5">Detail MT5</button><button class="tab" data-tab="tx">Riwayat transaksi</button><button class="tab" data-tab="info">Info akun</button><button class="tab" data-tab="methods">Metode deposit</button></div>
+    <div class="tab-panel" id="tab-mt5">
+      <div class="kv"><span>Login</span><strong id="mt5Login">00000000</strong></div>
+      <div class="kv"><span>Kata sandi</span><a href="/profile.html" class="link-blue">Buat kata sandi baru</a></div>
+      <div class="kv"><span>Server</span><strong>TradexSolusi-Real</strong></div>
+      <div class="kv"><span>Server IP</span><strong>prod-mt5.tradex.co.id:443</strong></div>
+      <div class="kv"><span>Leverage</span><strong>1:100</strong></div>
+      <div class="kv"><span>Mata uang akun</span><strong>USD</strong></div>
+    </div>
+    <div class="tab-panel hidden" id="tab-tx"><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Tipe</th><th>Jumlah</th><th>Fee</th><th>Status</th><th>Catatan</th></tr></thead><tbody id="txBody"></tbody></table></div></div>
+    <div class="tab-panel hidden" id="tab-info">
+      <div class="kv"><span>Nama</span><strong id="fullName">-</strong></div>
+      <div class="kv"><span>Email</span><strong id="email">-</strong></div>
+      <div class="kv"><span>Telepon</span><strong id="phone">-</strong></div>
+      <div class="kv"><span>Status verifikasi</span><strong class="pill pill-green">Terverifikasi</strong></div>
+      <div class="kv"><span>Saldo</span><strong id="balance2">$0,00</strong></div>
+      <div class="kv"><span>Total deposit</span><strong id="totalDeposit">$0,00</strong></div>
+      <div class="kv"><span>Total fee</span><strong id="totalFee">$0,00</strong></div>
+      <div class="kv"><span>Tanggal daftar</span><strong id="joinedAt">-</strong></div>
+    </div>
+    <div class="tab-panel hidden" id="tab-methods">
+      <div class="method-grid compact">
+        <div class="method-card static"><h4>QRIS</h4><small>Segera · IDR · 0%</small></div>
+        <div class="method-card static"><h4>Transfer Bank</h4><small>1–15 menit · IDR/USD · BCA/BRI/BNI/Mandiri/CIMB</small></div>
+        <div class="method-card static"><h4>Virtual Account</h4><small>1–5 menit · IDR</small></div>
+        <div class="method-card static"><h4>E-Wallet</h4><small>Segera · IDR</small></div>
+      </div>
+      <a href="/deposit.html" class="btn btn-yellow btn-block mt-16">Pilih metode &amp; deposit</a>
+    </div>
+  </section>
+
+  <section class="detail-card">
+    <div class="card-head"><h2>Posisi terbuka</h2><a href="/positions.html" class="link-blue">Lihat semua →</a></div>
+    <div class="table-wrap"><table><thead><tr><th>Simbol</th><th>Arah</th><th>Lot</th><th>Harga buka</th><th>Harga kini</th><th>P/L</th><th>Aksi</th></tr></thead><tbody id="posBody"><tr><td colspan="7" class="empty">Belum ada posisi terbuka. Mulai dari akun demo atau deposit dana.</td></tr></tbody></table></div>
+  </section>
+
+  <section class="promo-card">
+    <div class="tabs tabs-inline"><button class="tab active" id="promoTab1">Tradex Trading</button><button class="tab" id="promoTab2">MetaTrader 5</button></div>
+    <div id="promoPanel1" class="promo-grid"><div><h3>Aplikasi Tradex Trading: semua yang Anda butuhkan untuk trading</h3><p>Trading aset unggulan dari mana saja dengan Tradex. Kelola akun dan keuangan MetaTrader Anda. Satu aplikasi untuk semua kebutuhan trading.</p><span class="store-pill">▶ GET IT ON Google Play</span></div><div class="mini-phone"><div class="mini-phone-head">Populer <span>⌕</span></div><div class="mini-row"><span>EURUSD</span><span>Jual 1,06764</span><span>Beli 1,06754</span></div><div class="mini-row"><span>GBPUSD</span><span>Jual 1,26812</span><span>Beli 1,26812</span></div><div class="mini-row"><span>XAUUSD</span><span>Jual 2.390,03</span><span>Beli 2.390,70</span></div><div class="mini-row"><span>META</span><span>Jual 515,66</span><span>Beli 515,27</span></div></div></div>
+    <div id="promoPanel2" class="promo-grid hidden"><div><h3>MetaTrader 5 — alat wajib trader</h3><p>Akses pasar global, order lengkap, indikator tak terbatas. Unduh desktop atau pakai WebTerminal.</p><span class="store-pill">▣ Unduh MT5 Desktop</span></div><div class="mini-phone"><div class="mini-phone-head">Chart <span>⌕</span></div><div class="chart-line small"></div></div></div>
+  </section>
+
+  <section class="detail-card">
+    <h2>Deposit dengan</h2>
+    <div class="bank-row"><span>BCA</span><span>CIMB</span><span>mandiri</span><span>BNI</span><span>BRI</span></div>
+    <p class="hint">Tidak dikenakan biaya oleh platform. Fee 2% dipotong dari jumlah deposit saat saldo masuk.</p>
+  </section>
+</main>
+
+<div class="modal hidden" id="platformModal">
+  <div class="modal-card">
+    <button class="modal-close" id="closeModal">×</button>
+    <h3>Pilih platform trading Anda</h3>
+    <div class="tabs tabs-inline"><button class="tab active" id="tabMT5">MetaTrader 5</button><button class="tab" id="tabTradex">Tradex Trading</button></div>
+    <div id="panelMT5"><h4>Masuk ke MetaTrader 5 untuk trading</h4><div class="kv"><span>Login</span><strong id="modalLogin">00000000</strong></div><div class="kv"><span>Kata sandi</span><a href="/profile.html" class="link-blue">Buat kata sandi baru</a></div><div class="kv"><span>Server</span><strong>TradexSolusi-Real</strong></div><div class="kv"><span>Server IP</span><strong>prod-mt5.tradex.co.id:443</strong></div><h4>Unduh MetaTrader 5</h4><div class="download-row">Aplikasi desktop <span>›</span></div><div class="download-row">WebTerminal <span>›</span></div></div>
+    <div id="panelTradex" class="hidden"><h4>Tradex Trading</h4><p class="hint">Gunakan aplikasi mobile Tradex untuk trading dari HP. Login dengan akun yang sama.</p><div class="store-pill big">▶ GET IT ON Google Play</div></div>
+  </div>
+</div>
+
+<div class="chat-bubble"><p>Apakah Anda mengalami kendala pengisian registrasi akun Tradex? Silakan hubungi kami disini</p><button class="chat-fab">💬</button></div>
+<script src="/js/dashboard.js"></script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:9999;background:#ffd21f;color:#000;font:600 12px system-ui;padding:6px 10px;border-radius:8px">Mode demo: transaksi simulasi, jangan kirim uang</div>
+</body></html>

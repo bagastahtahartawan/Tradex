@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — Tradex</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="app-body">
+<header class="app-nav"><div class="container nav-inner"><a href="/" class="logo"><span class="logo-mark">◆</span> Tradex Admin</a><nav><button id="logoutBtn" class="btn-ghost">Keluar</button></nav></div></header>
+<main class="app-shell">
+  <div class="grid-3"><div class="stat-card"><span>Total User</span><strong id="statUsers">0</strong></div><div class="stat-card"><span>Total Deposit</span><strong id="statDeposits">$0.00</strong></div><div class="stat-card"><span>Total Fee</span><strong id="statFees">$0.00</strong></div></div>
+  <section class="detail-card"><h2>User</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>Email</th><th>Nama</th><th>Saldo</th><th>Role</th><th>Dibuat</th></tr></thead><tbody id="usersBody"></tbody></table></div></section>
+  <section class="detail-card"><h2>Transaksi</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>User</th><th>Tipe</th><th>Jumlah</th><th>Fee</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="txBody"></tbody></table></div></section>
+</main>
+<script src="/js/admin.js"></script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:9999;background:#ffd21f;color:#000;font:600 12px system-ui;padding:6px 10px;border-radius:8px">Mode demo: transaksi simulasi, jangan kirim uang</div>
+</body></html>

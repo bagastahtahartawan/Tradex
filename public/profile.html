@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profil — Tradex</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="app-body">
+<header class="app-nav"><div class="container nav-inner"><a href="/" class="logo"><span class="logo-mark">◆</span> TRADEX</a><nav class="app-nav-links"><a href="/dashboard.html">Trading Akun</a><a href="/positions.html">Posisi</a><a href="/deposit.html">Deposit</a><a href="/withdraw.html">Penarikan</a><a href="/promo.html">Promosi</a><a href="/help.html">Bantuan</a></nav><div class="app-user"><span class="avatar-dot"></span></div></div></header>
+<main class="app-shell narrow">
+  <h2>Profil &amp; Keamanan</h2>
+  <section class="detail-card">
+    <h3>Data diri</h3>
+    <form id="profileForm">
+      <label class="boxed-label">Nama lengkap<input name="full_name" id="pName" required></label>
+      <label class="boxed-label">Email<input name="email" id="pEmail" type="email" required></label>
+      <label class="boxed-label">No. HP<input name="phone" id="pPhone" type="tel"></label>
+      <button class="btn btn-yellow btn-block" type="submit">Simpan perubahan</button>
+      <p class="form-msg" id="pMsg"></p>
+    </form>
+  </section>
+  <section class="detail-card">
+    <h3>Verifikasi KYC</h3>
+    <p class="hint">Unggah KTP dan selfie untuk membuka penarikan penuh. Status: <strong id="kycStatus">Belum terverifikasi</strong></p>
+    <div class="kyc-grid"><button class="btn-ghost">Unggah KTP</button><button class="btn-ghost">Unggah Selfie</button></div>
+  </section>
+  <section class="detail-card">
+    <h3>Ganti kata sandi</h3>
+    <form id="passForm">
+      <label class="boxed-label">Kata sandi lama<input type="password" name="old" required minlength="8"></label>
+      <label class="boxed-label">Kata sandi baru<input type="password" name="new" required minlength="8"></label>
+      <button class="btn btn-dark btn-block" type="submit">Ganti kata sandi</button>
+      <p class="form-msg" id="passMsg"></p>
+    </form>
+  </section>
+  <section class="detail-card">
+    <h3>Keamanan</h3>
+    <div class="kv"><span>Autentikasi 2 faktor</span><button class="btn-ghost btn-sm">Aktifkan</button></div>
+    <div class="kv"><span>Perangkat aktif</span><button class="btn-ghost btn-sm">Kelola</button></div>
+    <div class="kv"><span>Riwayat login</span><button class="btn-ghost btn-sm">Lihat</button></div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+async function api(url, opts = {}) { const r = await fetch(url, { headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined }); const d = await r.json().catch(() => ({})); if (r.status === 401) location.href = '/login.html'; if (!r.ok) throw new Error(d.error || 'gagal'); return d; }
+(async () => {
+  try {
+    const d = await api('/api/auth/me');
+    $('#pName').value = d.user.full_name || '';
+    $('#pEmail').value = d.user.email || '';
+    $('#pPhone').value = d.user.phone || '';
+  } catch (e) {}
+})();
+$('#profileForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault(); const m = $('#pMsg'); m.textContent = ''; m.className = 'form-msg';
+  try {
+    const fd = new FormData(e.target);
+    await api('/api/auth/profile', { method: 'POST', body: { full_name: fd.get('full_name'), phone: fd.get('phone') } });
+    m.textContent = 'Profil disimpan.'; m.className = 'form-msg ok';
+  } catch (err) { m.textContent = err.message; m.className = 'form-msg error'; }
+});
+$('#passForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault(); const m = $('#passMsg'); m.textContent = ''; m.className = 'form-msg';
+  try {
+    const fd = new FormData(e.target);
+    await api('/api/auth/password', { method: 'POST', body: { old_password: fd.get('old'), new_password: fd.get('new') } });
+    m.textContent = 'Kata sandi diganti.'; m.className = 'form-msg ok'; e.target.reset();
+  } catch (err) { m.textContent = err.message; m.className = 'form-msg error'; }
+});
+</script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:9999;background:#ffd21f;color:#000;font:600 12px system-ui;padding:6px 10px;border-radius:8px">Mode demo: transaksi simulasi, jangan kirim uang</div>
+</body></html>

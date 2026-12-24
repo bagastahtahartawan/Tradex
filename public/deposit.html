@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deposit — Tradex</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="app-body">
+<header class="app-nav"><div class="container nav-inner"><a href="/" class="logo"><span class="logo-mark">◆</span> TRADEX</a><nav class="app-nav-links"><a href="/dashboard.html">Trading Akun</a><a href="/deposit.html" class="active">Deposit</a><a href="/withdraw.html">Penarikan</a></nav><div class="app-user"><span class="avatar-dot"></span></div></div></header>
+<main class="app-shell narrow">
+  <section class="verify-banner compact"><div><h3>Siap deposit dan mulai trading dengan dana real?</h3><button class="btn btn-yellow">Verifikasikan profil</button></div><ol class="steps"><li class="done">Pendaftaran</li><li class="active">Verifikasi</li><li>Deposit</li></ol></section>
+  <section class="balance-card mini"><div class="balance-head"><strong id="balance">$0,00</strong><span class="eye">◉</span></div><div class="account-line"><span class="pill pill-green">REAL</span><span id="accountId">#00000000</span></div><div class="balance-actions"><a href="/deposit.html" class="action-btn active">⊕ Deposit</a><a href="/withdraw.html" class="action-btn">↑ Penarikan</a><a href="/dashboard.html" class="action-btn">◉ Trading</a></div></section>
+  <section class="detail-card">
+    <div class="card-head"><h2>Deposit</h2><a href="#" class="link-blue">Aturan deposit</a></div>
+    <div class="method-grid">
+      <button class="method-card" data-method="qris"><div class="method-icon">▦</div><h4>QRIS</h4><dl><dt>Komisi</dt><dd>0%</dd><dt>Waktu rata-rata</dt><dd>Segera</dd><dt>Batasan</dt><dd>deposit pertama min. $10, berikutnya min. 10.000 IDR</dd><dt>Mata uang</dt><dd>IDR</dd></dl></button>
+      <button class="method-card" data-method="bank"><div class="method-icon">▤</div><h4>Transfer Bank</h4><dl><dt>Komisi</dt><dd>0%</dd><dt>Waktu rata-rata</dt><dd>1–15 menit</dd><dt>Batasan</dt><dd>deposit pertama min. $10, berikutnya min. 10.000 IDR</dd><dt>Mata uang</dt><dd>IDR, USD</dd></dl><span class="link-blue">Rekening bank saya</span></button>
+      <button class="method-card" data-method="va"><div class="method-icon">▣</div><h4>Virtual Account</h4><dl><dt>Komisi</dt><dd>0%</dd><dt>Waktu rata-rata</dt><dd>1–5 menit</dd><dt>Batasan</dt><dd>deposit pertama min. $10, berikutnya min. 10.000 IDR</dd><dt>Mata uang</dt><dd>IDR</dd></dl></button>
+      <button class="method-card" data-method="ewallet"><div class="method-icon">▢</div><h4>E-Wallet</h4><dl><dt>Komisi</dt><dd>0%</dd><dt>Waktu rata-rata</dt><dd>Segera</dd><dt>Batasan</dt><dd>deposit pertama min. $10, berikutnya min. 10.000 IDR</dd><dt>Mata uang</dt><dd>IDR</dd></dl></button>
+    </div>
+    <form id="depositForm" class="deposit-form"><h3 id="methodTitle">Deposit via QRIS</h3><label>Jumlah (USD)<input type="number" name="amount" min="10" step="0.01" placeholder="10.00" required></label><input type="hidden" name="method" id="methodInput" value="qris"><p class="hint">Fee platform 2% dipotong dari deposit. Contoh: $100 → fee $2, saldo masuk $98.</p><button type="submit" class="btn btn-yellow btn-block">Lanjutkan Deposit</button><p class="form-msg" id="msg"></p></form>
+  </section>
+</main>
+<script src="/js/deposit.js"></script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:9999;background:#ffd21f;color:#000;font:600 12px system-ui;padding:6px 10px;border-radius:8px">Mode demo: transaksi simulasi, jangan kirim uang</div>
+</body></html>

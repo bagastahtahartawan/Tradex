@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Posisi — Tradex</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="app-body">
+<header class="app-nav"><div class="container nav-inner"><a href="/" class="logo"><span class="logo-mark">◆</span> TRADEX</a><nav class="app-nav-links"><a href="/dashboard.html">Trading Akun</a><a href="/positions.html" class="active">Posisi</a><a href="/deposit.html">Deposit</a><a href="/withdraw.html">Penarikan</a><a href="/promo.html">Promosi</a><a href="/help.html">Bantuan</a></nav><div class="app-user"><a href="/profile.html" class="avatar-dot"></a></div></div></header>
+<main class="app-shell wide">
+  <div class="card-head"><h2>Posisi &amp; Riwayat Order</h2><span class="pill pill-green">REAL</span></div>
+  <section class="detail-card"><div class="card-head"><h3>Posisi terbuka</h3><span class="hint">Data posisi diambil dari API lisensi lo</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Simbol</th><th>Arah</th><th>Lot</th><th>Harga buka</th><th>Harga kini</th><th>P/L</th><th>Aksi</th></tr></thead><tbody id="openBody"><tr><td colspan="7" class="empty">Belum ada posisi terbuka.</td></tr></tbody></table></div>
+  </section>
+  <section class="detail-card"><h3>Riwayat order</h3>
+    <div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Simbol</th><th>Arah</th><th>Lot</th><th>Buka</th><th>Tutup</th><th>P/L</th></tr></thead><tbody id="histBody"><tr><td colspan="7" class="empty">Belum ada riwayat order.</td></tr></tbody></table></div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+async function api(url) { const r = await fetch(url, { credentials: 'same-origin' }); const d = await r.json().catch(() => ({})); if (r.status === 401) location.href = '/login.html'; if (!r.ok) throw new Error(d.error || 'gagal'); return d; }
+(async () => {
+  try {
+    const d = await api('/api/user/positions');
+    const ob = $('#openBody'); ob.innerHTML = '';
+    (d.open || []).forEach(p => { const tr = document.createElement('tr'); tr.innerHTML = `<td>${p.symbol}</td><td>${p.side}</td><td>${p.lots}</td><td>${p.open_price}</td><td>${p.current_price}</td><td class="${p.pl>=0?'pl-pos':'pl-neg'}">${p.pl>=0?'+':''}${p.pl}</td><td><button class="btn-ghost btn-sm">Tutup</button></td>`; ob.appendChild(tr); });
+    if (!(d.open || []).length) ob.innerHTML = '<tr><td colspan="7" class="empty">Belum ada posisi terbuka.</td></tr>';
+    const hb = $('#histBody'); hb.innerHTML = '';
+    (d.history || []).forEach(p => { const tr = document.createElement('tr'); tr.innerHTML = `<td>${p.closed_at || '-'}</td><td>${p.symbol}</td><td>${p.side}</td><td>${p.lots}</td><td>${p.open_price}</td><td>${p.close_price}</td><td class="${p.pl>=0?'pl-pos':'pl-neg'}">${p.pl>=0?'+':''}${p.pl}</td>`; hb.appendChild(tr); });
+    if (!(d.history || []).length) hb.innerHTML = '<tr><td colspan="7" class="empty">Belum ada riwayat order.</td></tr>';
+  } catch (e) { /* endpoint belum ada di backend — tampilkan kosong */ }
+})();
+</script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:9999;background:#ffd21f;color:#000;font:600 12px system-ui;padding:6px 10px;border-radius:8px">Mode demo: transaksi simulasi, jangan kirim uang</div>
+</body></html>

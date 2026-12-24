@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daftar — Tradex</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="auth-body">
+<header class="auth-nav"><div class="container nav-inner"><a href="/" class="logo"><span class="logo-mark">◆</span> TRADEX</a><span class="theme-dot">◐</span></div></header>
+<div class="auth-card">
+  <h1>Buat Akun Tradex</h1>
+  <p class="auth-sub">Daftar untuk memulai perjalanan trading Anda.</p>
+  <form id="registerForm">
+    <input type="text" name="full_name" placeholder="Nama Lengkap *" required>
+    <input type="email" name="email" placeholder="Email *" required>
+    <input type="tel" name="phone" placeholder="No. HP">
+    <input type="password" name="password" placeholder="Password (min 8) *" required minlength="8">
+    <button type="submit" class="btn btn-yellow btn-block">Daftar</button>
+    <p class="form-msg" id="msg"></p>
+  </form>
+  <p class="auth-alt">Sudah punya akun? <a href="/login.html">Masuk</a></p>
+</div>
+<script src="/js/auth.js"></script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:9999;background:#ffd21f;color:#000;font:600 12px system-ui;padding:6px 10px;border-radius:8px">Mode demo: transaksi simulasi, jangan kirim uang</div>
+</body></html>
