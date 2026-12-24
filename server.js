@@ -12,7 +12,17 @@ const app = express();
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 300 }));
+// Di Vercel, IP pengunjung ada di X-Forwarded-For
+if (process.env.VERCEL) app.set('trust proxy', 1);
+app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, max: 300 }));
+app.use('/api/auth/login', rateLimit({ windowMs: 15 * 60 * 1000, max: 20, skipSuccessfulRequests: true,
+  message: { error: 'Terlalu banyak percobaan. Coba lagi 15 menit.' } }));
+app.use('/api/auth', (req, res, next) => {
+  const bad = ['email', 'password', 'full_name', 'phone', 'old_password', 'new_password']
+    .some(k => req.body?.[k] != null && typeof req.body[k] !== 'string');
+  if (bad) return res.status(400).json({ error: 'Format data tidak valid' });
+  next();
+});
 
 class SqliteStore extends session.Store {
   get(sid, cb) {
