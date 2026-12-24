@@ -39,6 +39,8 @@ class SqliteStore extends session.Store {
   }
 }
 
+// File statis dilayani sebelum sesi, supaya tetap terbuka saat database bermasalah
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(session({
   store: new SqliteStore(),
   secret: process.env.SESSION_SECRET || crypto.createHash('sha256').update('sesi:' + (process.env.DATABASE_URL || process.env.POSTGRES_URL)).digest('hex'),
@@ -50,7 +52,6 @@ app.use(session({
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/user', require('./routes/user'));
 app.use('/api/admin', require('./routes/admin'));
-app.use(express.static(path.join(__dirname, 'public')));
 app.get('*', (req, res) => {
   if (req.path.startsWith('/api')) return res.status(404).json({ error: 'not found' });
   res.sendFile(path.join(__dirname, 'public', 'index.html'));

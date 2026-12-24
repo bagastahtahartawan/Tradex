@@ -51,4 +51,7 @@ $('#tabTradex')?.addEventListener('click', () => { $('#tabTradex').classList.add
 $('#promoTab1')?.addEventListener('click', () => { $('#promoTab1').classList.add('active'); $('#promoTab2').classList.remove('active'); $('#promoPanel1').classList.remove('hidden'); $('#promoPanel2').classList.add('hidden'); });
 $('#promoTab2')?.addEventListener('click', () => { $('#promoTab2').classList.add('active'); $('#promoTab1').classList.remove('active'); $('#promoPanel2').classList.remove('hidden'); $('#promoPanel1').classList.add('hidden'); });
 $('#logoutBtn')?.addEventListener('click', async () => { await api('/api/auth/logout', { method: 'POST' }); location.href = '/'; });
-load();
+load().catch(err => {
+  if (err.message === 'unauthorized') return;
+  document.querySelector('main').insertAdjacentHTML('afterbegin', '<p class="form-msg error" role="alert">Data tidak bisa dimuat. Muat ulang halaman sebentar lagi.</p>');
+});
