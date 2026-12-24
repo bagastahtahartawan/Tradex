@@ -9,8 +9,10 @@
     <h3>Data diri</h3>
     <form id="profileForm">
       <label class="boxed-label">Nama lengkap<input name="full_name" id="pName" required></label>
-      <label class="boxed-label">Email<input name="email" id="pEmail" type="email" required></label>
+      <label class="boxed-label">Email<input name="email" id="pEmail" type="email" readonly></label>
       <label class="boxed-label">No. HP<input name="phone" id="pPhone" type="tel"></label>
+      <label class="boxed-label">Kode OTP dari email<input name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+      <button type="button" class="btn-ghost send-otp">Kirim kode ke email</button><p class="form-msg otp-msg" role="status"></p>
       <button class="btn btn-yellow btn-block" type="submit">Simpan perubahan</button>
       <p class="form-msg" id="pMsg"></p>
     </form>
@@ -25,6 +27,8 @@
     <form id="passForm">
       <label class="boxed-label">Kata sandi lama<input type="password" name="old" required minlength="8"></label>
       <label class="boxed-label">Kata sandi baru<input type="password" name="new" required minlength="8"></label>
+      <label class="boxed-label">Kode OTP dari email<input name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+      <button type="button" class="btn-ghost send-otp">Kirim kode ke email</button><p class="form-msg otp-msg" role="status"></p>
       <button class="btn btn-dark btn-block" type="submit">Ganti kata sandi</button>
       <p class="form-msg" id="passMsg"></p>
     </form>
@@ -51,7 +55,7 @@ $('#profileForm')?.addEventListener('submit', async (e) => {
   e.preventDefault(); const m = $('#pMsg'); m.textContent = ''; m.className = 'form-msg';
   try {
     const fd = new FormData(e.target);
-    await api('/api/auth/profile', { method: 'POST', body: { full_name: fd.get('full_name'), phone: fd.get('phone') } });
+    await api('/api/auth/profile', { method: 'POST', body: { full_name: fd.get('full_name'), phone: fd.get('phone'), otp: fd.get('otp') } });
     m.textContent = 'Profil disimpan.'; m.className = 'form-msg ok';
   } catch (err) { m.textContent = err.message; m.className = 'form-msg error'; }
 });
@@ -59,10 +63,18 @@ $('#passForm')?.addEventListener('submit', async (e) => {
   e.preventDefault(); const m = $('#passMsg'); m.textContent = ''; m.className = 'form-msg';
   try {
     const fd = new FormData(e.target);
-    await api('/api/auth/password', { method: 'POST', body: { old_password: fd.get('old'), new_password: fd.get('new') } });
+    await api('/api/auth/password', { method: 'POST', body: { old_password: fd.get('old'), new_password: fd.get('new'), otp: fd.get('otp') } });
     m.textContent = 'Kata sandi diganti.'; m.className = 'form-msg ok'; e.target.reset();
   } catch (err) { m.textContent = err.message; m.className = 'form-msg error'; }
 });
+document.querySelectorAll('.send-otp').forEach(b => b.addEventListener('click', async () => {
+  const m = b.nextElementSibling; b.disabled = true;
+  try {
+    await api('/api/auth/otp', { method: 'POST' });
+    m.textContent = 'Kode dikirim ke ' + $('#pEmail').value + '. Cek juga folder spam.'; m.className = 'form-msg otp-msg ok';
+    setTimeout(() => { b.disabled = false; }, 60000);
+  } catch (err) { m.textContent = err.message; m.className = 'form-msg otp-msg error'; b.disabled = false; }
+}));
 </script>
 <div style="position:fixed;left:8px;bottom:8px;z-index:9999;background:#ffd21f;color:#000;font:600 12px system-ui;padding:6px 10px;border-radius:8px">Mode demo: transaksi simulasi, jangan kirim uang</div>
 </body></html>
