@@ -1,4 +1,5 @@
 require('dotenv').config();
+require('express-async-errors');
 const express = require('express');
 const session = require('express-session');
 const helmet = require('helmet');
@@ -15,26 +16,22 @@ app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 300 }));
 
 class SqliteStore extends session.Store {
   get(sid, cb) {
-    try {
-      const row = db.prepare('SELECT sess FROM sessions WHERE sid = ? AND expired > ?').get(sid, Date.now());
-      cb(null, row ? JSON.parse(row.sess) : null);
-    } catch (e) { cb(e); }
+    db.prepare('SELECT sess FROM sessions WHERE sid = ? AND expired > ?').get(sid, Date.now())
+      .then(r => cb(null, r ? JSON.parse(r.sess) : null), cb);
   }
   set(sid, sess, cb) {
-    try {
-      const expired = Date.now() + (sess.cookie?.maxAge || 86400000);
-      db.prepare('INSERT OR REPLACE INTO sessions (sid, sess, expired) VALUES (?,?,?)').run(sid, JSON.stringify(sess), expired);
-      cb(null);
-    } catch (e) { cb(e); }
+    const expired = Date.now() + (sess.cookie?.maxAge || 86400000);
+    db.prepare('INSERT INTO sessions (sid, sess, expired) VALUES (?,?,?) ON CONFLICT (sid) DO UPDATE SET sess = EXCLUDED.sess, expired = EXCLUDED.expired')
+      .run(sid, JSON.stringify(sess), expired).then(() => cb(null), cb);
   }
   destroy(sid, cb) {
-    try { db.prepare('DELETE FROM sessions WHERE sid = ?').run(sid); cb(null); } catch (e) { cb(e); }
+    db.prepare('DELETE FROM sessions WHERE sid = ?').run(sid).then(() => cb(null), cb);
   }
 }
 
 app.use(session({
   store: new SqliteStore(),
-  secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
+  secret: process.env.SESSION_SECRET || crypto.createHash('sha256').update('sesi:' + (process.env.DATABASE_URL || process.env.POSTGRES_URL)).digest('hex'),
   resave: false,
   saveUninitialized: false,
   cookie: { httpOnly: true, sameSite: 'lax', maxAge: 86400000 }
@@ -49,7 +46,12 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
+app.use((err, req, res, next) => {
+  console.error(err);
+  if (err.code === '23505') return res.status(409).json({ error: 'Email sudah terdaftar' });
+  res.status(err.status || 500).json({ error: err.status ? err.message : 'Terjadi kesalahan server' });
+});
+
 const PORT = process.env.PORT || 3000;
-// Vercel: SQLite di /tmp hilang saat cold start. Untuk produksi pakai Postgres/Neon atau hosting dengan volume.
 if (require.main === module) app.listen(PORT, () => console.log(`Tradex jalan di http://localhost:${PORT}`));
 module.exports = app;
