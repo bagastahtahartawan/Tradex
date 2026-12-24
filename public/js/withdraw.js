@@ -13,7 +13,7 @@ async function init() { const d = await api('/api/user/dashboard'); balance = d.
 function updatePayout() {
   const amount = parseFloat($('#amountInput').value) || 0;
   $('#payoutIdr').textContent = idr(amount * 16000);
-  const valid = amount >= 1 && amount <= balance && $('#agreeRate').checked;
+  const valid = amount >= 10 && amount <= balance && $('#agreeRate').checked;
   $('#submitWithdraw').disabled = !valid;
 }
 $('#amountInput')?.addEventListener('input', updatePayout);

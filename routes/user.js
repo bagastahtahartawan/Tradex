@@ -59,8 +59,8 @@ router.post('/withdraw-quote', requireAuth, async (req, res) => {
 router.post('/withdraw', requireAuth, async (req, res) => {
   const amount = parseFloat(req.body?.amount);
   const bank = req.body?.bank;
-  if (!Number.isFinite(amount) || amount < 1 || Math.abs(amount * 100 - Math.round(amount * 100)) > 1e-6)
-    return res.status(400).json({ error: 'Penarikan minimal US$1, paling banyak 2 angka desimal' });
+  if (!Number.isFinite(amount) || amount < 10 || Math.abs(amount * 100 - Math.round(amount * 100)) > 1e-6)
+    return res.status(400).json({ error: 'Penarikan minimal US$10, paling banyak 2 angka desimal' });
   if (!['BCA', 'BRI', 'BNI', 'Mandiri', 'CIMB'].includes(bank)) return res.status(400).json({ error: 'rekening bank wajib' });
   const number = String(req.body?.account_number || '');
   const owner = String(req.body?.account_name || '').trim();
