@@ -1,7 +1,7 @@
 const Database = require('better-sqlite3');
 require('dotenv').config();
 
-const db = new Database(process.env.DB_PATH || './tradex.db');
+const db = new Database(process.env.DB_PATH || (process.env.VERCEL ? '/tmp/tradex.db' : './tradex.db'));
 db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
 
