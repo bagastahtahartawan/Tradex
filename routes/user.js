@@ -6,7 +6,7 @@ const FEE_PCT = parseFloat(process.env.PLATFORM_FEE_PERCENT || '2');
 const USD_IDR = parseFloat(process.env.USD_IDR_RATE || '16000');
 
 router.get('/dashboard', requireAuth, async (req, res) => {
-  const user = await db.prepare('SELECT id, email, full_name, balance, role, created_at FROM users WHERE id = ?').get(req.session.userId);
+  const user = await db.prepare('SELECT id, email, full_name, phone, balance, role, created_at FROM users WHERE id = ?').get(req.session.userId);
   const txs = await db.prepare('SELECT * FROM transactions WHERE user_id = ? ORDER BY created_at DESC LIMIT 30').all(req.session.userId);
   const totals = await db.prepare(`SELECT
     COALESCE(SUM(CASE WHEN type='deposit' AND status='completed' THEN amount ELSE 0 END),0) AS total_deposit,
