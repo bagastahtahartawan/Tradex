@@ -29,7 +29,8 @@ router.get('/deposit-methods', requireAuth, (req, res) => {
 router.post('/deposit', requireAuth, (req, res) => {
   const amount = parseFloat(req.body?.amount);
   const method = req.body?.method || 'qris';
-  if (!amount || amount <= 0) return res.status(400).json({ error: 'amount tidak valid' });
+  if (!Number.isFinite(amount) || amount < 10 || amount > 100000) return res.status(400).json({ error: 'Jumlah deposit harus US$10 sampai US$100.000' });
+  if (!['qris', 'bank', 'va', 'ewallet'].includes(req.body?.method)) return res.status(400).json({ error: 'Metode tidak valid' });
   const fee = +(amount * FEE_PCT / 100).toFixed(2);
   const net = +(amount - fee).toFixed(2);
   const tx = db.transaction(() => {
