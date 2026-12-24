@@ -39,7 +39,7 @@ router.post('/deposit', requireAuth, async (req, res) => {
       .run(req.session.userId, amount, fee, 'DEP-' + Date.now(), `${method.toUpperCase()} deposit ${amount}, fee ${fee}`);
     // titik sambung webhook TRADING_API_URL: blok UPDATE status completed + balance ini ganti dengan call API lisensi
     await db.prepare('UPDATE transactions SET status = ? WHERE id = ?').run('completed', info.lastInsertRowid);
-    await db.prepare("UPDATE users SET balance = balance + ?, updated_at = datetime('now') WHERE id = ?").run(net, req.session.userId);
+    await db.prepare("UPDATE users SET balance = ROUND((balance + ?)::numeric, 2), updated_at = datetime('now') WHERE id = ?").run(net, req.session.userId);
     await db.prepare(`INSERT INTO transactions (user_id, type, amount, fee, status, reference, note)
       VALUES (?, 'fee', ?, ?, 'completed', ?, ?)`)
       .run(req.session.userId, fee, fee, 'FEE-' + Date.now(), `Fee platform ${FEE_PCT}% dari deposit ${amount}`);
@@ -59,7 +59,8 @@ router.post('/withdraw-quote', requireAuth, async (req, res) => {
 router.post('/withdraw', requireAuth, async (req, res) => {
   const amount = parseFloat(req.body?.amount);
   const bank = req.body?.bank;
-  if (!amount || amount <= 0) return res.status(400).json({ error: 'amount tidak valid' });
+  if (!Number.isFinite(amount) || amount < 1 || Math.abs(amount * 100 - Math.round(amount * 100)) > 1e-6)
+    return res.status(400).json({ error: 'Penarikan minimal US$1, paling banyak 2 angka desimal' });
   if (!['BCA', 'BRI', 'BNI', 'Mandiri', 'CIMB'].includes(bank)) return res.status(400).json({ error: 'rekening bank wajib' });
   const number = String(req.body?.account_number || '');
   const owner = String(req.body?.account_name || '').trim();
@@ -67,9 +68,9 @@ router.post('/withdraw', requireAuth, async (req, res) => {
   if (!owner || owner.length > 60) return res.status(400).json({ error: 'Nama pemilik rekening wajib diisi' });
   const destination = `${bank} ****${number.slice(-4)}`;
   const user = await db.prepare('SELECT balance FROM users WHERE id = ?').get(req.session.userId);
-  if (user.balance < amount) return res.status(400).json({ error: 'Saldo tidak cukup' });
+  if (+user.balance.toFixed(2) < amount) return res.status(400).json({ error: 'Saldo tidak cukup' });
   const tx = db.transaction(async () => {
-    const u = await db.prepare("UPDATE users SET balance = balance - ?, updated_at = datetime('now') WHERE id = ? AND balance >= ?").run(amount, req.session.userId, amount);
+    const u = await db.prepare("UPDATE users SET balance = ROUND((balance - ?)::numeric, 2), updated_at = datetime('now') WHERE id = ? AND ROUND(balance::numeric, 2) >= ?::numeric").run(amount, req.session.userId, amount);
     if (!u.changes) throw Object.assign(new Error('Saldo tidak cukup'), { status: 400 });
     const info = await db.prepare(`INSERT INTO transactions (user_id, type, amount, status, reference, note)
       VALUES (?, 'withdraw', ?, 'completed', ?, ?)`)
